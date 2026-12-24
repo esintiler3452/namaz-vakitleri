@@ -26,6 +26,8 @@
     #countdown small{ font-size:1.4rem; }
     .cd-label{ font-size:1rem; }
     #countdown-wrap{ gap:8px; }
+    .secim{ gap:6px; }
+    select{ flex:1 1 0; padding:6px 4px; font-size:.88rem; }
   }
 
   .table-wrap { overflow-x:auto; overflow-y:hidden; border-radius:12px; -webkit-overflow-scrolling:touch; }
@@ -41,8 +43,8 @@
   tr:hover .date-cell { background:#243447; }
   tr.today:hover .date-cell { background:#23456f; }
   h2 { font-size:1.2rem; margin:18px 0 10px; }
-  .secim { margin-bottom:10px; display:flex; gap:8px; flex-wrap:wrap; }
-  select { background:var(--card); color:var(--text); border:1px solid #334155; border-radius:8px; padding:8px; font-size:1rem; }
+  .secim { margin-bottom:10px; display:flex; gap:8px; flex-wrap:nowrap; }
+  select { background:var(--card); color:var(--text); border:1px solid #334155; border-radius:8px; padding:8px; font-size:1rem; min-width:0; }
 </style>
 </head>
 <body>
