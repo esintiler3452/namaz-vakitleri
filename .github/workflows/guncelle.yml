@@ -1,0 +1,40 @@
+name: Namaz Vakitleri Otomatik Güncelleme
+
+on:
+  schedule:
+    # Her 42-49 günde bir (GitHub 60 günlük hareketsizlik sınırına takılmadan)
+    # ve yıl sonu öncesi 20 Aralık'ta TSİ 06:00 (UTC 03:00) çalışır
+    - cron: "0 3 1 2,5,8,11 *"
+    - cron: "0 3 15 3,6,9 *"
+    - cron: "0 3 20 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Diyanet verilerini güncelle
+        run: python guncelle.py
+
+      - name: Değişiklikleri kaydet ve gönder
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add veri/
+          if ! git diff --cached --quiet; then
+            git commit -m "Vakit verileri güncellendi ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "Değişiklik yok."
+          fi
